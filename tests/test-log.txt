@@ -1,0 +1,29 @@
+Run date: 2026-12-26 09:36 | Headless Chrome 159.0.8154.112
+D01 | PASS | CSV shows 24 records | observed: 24 cards
+D02 | PASS | CSV and JSON records match | observed: 24 CSV, 24 JSON, identical=True
+D03 | PASS | JSON source shows 24 records | observed: 24 cards
+D04 | PASS | Search by ID | observed: 1 card(s) for '0007'
+D05 | PASS | Search with no match | observed: No services match your search.
+D06 | PASS | Slot filter 09:00 | observed: 4 cards, expected 4
+T01 | PASS | Normal input | observed: Button showed 'Booking...'; confirmation: Demo booking confirmed Reference: DEMO-MY3WDL72 SERVICE-0001 (Sample A) for Demo User Date: 2026-12-28 at 11:00 This is a practice booking. Nothing was saved or sent.
+T02 | PASS | Missing or empty input | observed: Please select a service. / Please enter a demo name. / Please choose a complete date.; no confirmation
+T03 | PASS | Constraint violation | observed: The date cannot be in the past.; no confirmation
+V01 | PASS | Date today | observed: accepted
+V02 | PASS | Date +30 | observed: accepted
+V03 | PASS | Date +31 | observed: rejected: The date cannot be more than 30 days ahead.
+V04 | PASS | Name with digits | observed: Use 2 to 40 English letters and spaces only.
+F01 | PASS | Simulated 404 shows error, booking disabled | observed: Could not load services. Request failed with status 404. booking disabled=True
+F02 | PASS | Retry recovers | observed: 24 cards after Retry
+F03 | PASS | Network failure shows error | observed: Could not load services. Failed to fetch
+F04 | PASS | Missing value is reported, not replaced | observed: Could not load services. Record 1 is missing "name".
+F05 | PASS | No JavaScript crashes | observed: 0 page errors
+K01 | PASS | First Tab reaches skip link | observed: Skip to main content
+K02 | PASS | Tab reaches a card button with visible focus | observed: outline: solid 3px
+K03 | PASS | Enter selects a service | observed: focus=customer, service=SERVICE-0001
+K04 | PASS | Space selects a service | observed: focus=customer, service=SERVICE-0001
+K05 | PASS | Complete booking with keyboard only | observed: date typed=2026-12-26; submit reached=True; confirmed=True
+M01 | PASS | Width 320px: no overflow, controls 44px or taller | observed: overflow=0px, small controls=0
+M02 | PASS | Width 390px: no overflow, controls 44px or taller | observed: overflow=0px, small controls=0
+M05 | PASS | Touch booking at 390px | observed: confirmation shown
+M03 | PASS | Width 768px: no overflow, controls 44px or taller | observed: overflow=0px, small controls=0
+M04 | PASS | Width 1280px: no overflow, controls 44px or taller | observed: overflow=0px, small controls=0

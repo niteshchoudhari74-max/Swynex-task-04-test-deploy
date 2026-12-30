@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Booking (Demo) - SWYNEX Task 04</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="badge">DEMO ONLY: synthetic practice data</p>
+      <h1>Service Booking</h1>
+      <p>Browse services, filter them and make a practice booking. No real booking is made and nothing is sent to a server.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+
+      <div class="filters panel">
+        <div>
+          <label for="search">Search by ID or name</label>
+          <input id="search" type="search" placeholder="e.g. Sample A or 0007" autocomplete="off">
+        </div>
+        <div>
+          <label for="slot-filter">Available slot</label>
+          <select id="slot-filter"><option value="">All slots</option></select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="service_id">Service ID</option>
+            <option value="price">Price (low to high)</option>
+            <option value="duration_min">Duration (short to long)</option>
+          </select>
+        </div>
+        <div>
+          <label for="source">Data source</label>
+          <select id="source">
+            <option value="data/practice-data.csv">practice-data.csv</option>
+            <option value="data/mock-input.json">mock-input.json</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <p id="count" role="status"></p>
+        <div>
+          <button type="button" class="secondary" id="reload">Reload data</button>
+          <button type="button" class="secondary" id="simulate">Simulate failed request</button>
+        </div>
+      </div>
+
+      <p id="loading" class="notice" role="status">Loading services...</p>
+      <div id="error" class="notice error" role="alert" hidden>
+        <p id="error-text"></p>
+        <button type="button" id="retry">Retry</button>
+      </div>
+      <ul id="list" class="cards"></ul>
+    </section>
+
+    <section aria-labelledby="book-title" class="panel booking">
+      <h2 id="book-title">Book a service</h2>
+      <p class="hint">Use a made-up name. Do not enter real personal details.</p>
+
+      <form id="form" novalidate>
+        <div>
+          <label for="service">Service</label>
+          <select id="service" name="service" aria-describedby="service-error"></select>
+          <p class="field-error" id="service-error"></p>
+        </div>
+        <div>
+          <label for="customer">Demo customer name</label>
+          <input id="customer" name="customer" maxlength="60" autocomplete="off" placeholder="Demo User" aria-describedby="customer-hint customer-error">
+          <p class="hint" id="customer-hint">2 to 40 characters: English letters and spaces only.</p>
+          <p class="field-error" id="customer-error"></p>
+        </div>
+        <div>
+          <label for="date">Booking date</label>
+          <input id="date" name="date" type="date" aria-describedby="date-hint date-error">
+          <p class="hint" id="date-hint">From today up to 30 days ahead.</p>
+          <p class="field-error" id="date-error"></p>
+        </div>
+        <p id="slot-info" class="hint">Select a service to see its slot.</p>
+        <button type="submit" id="submit">Confirm booking</button>
+      </form>
+
+      <div id="confirmation" class="notice success" role="status" tabindex="-1" hidden></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>SWYNEX Web Development Internship, Task 04: Test and Deploy. All data is synthetic.</p>
+  </footer>
+
+  <noscript><p class="notice error">This demo needs JavaScript.</p></noscript>
+  <script src="js/script.js"></script>
+</body>
+</html>

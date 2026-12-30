@@ -1,0 +1,4 @@
+test_id,test_case,input,expected,observed,pass_fail,evidence
+T01,Normal input,SERVICE-0001; name 'Demo User'; date 2026-12-28,"Loading state, then confirmation with slot 11:00",Button showed 'Booking...'; confirmation: Demo booking confirmed Reference: DEMO-MY3WDL72 SERVICE-0001 (Sample A) for Demo User Date: 2026-12-28 at 11:00 This is a practice booking. Nothing was saved or sent.,PASS,screenshots/T01-valid-booking.png
+T02,Missing or empty input,All fields empty,Three field errors and no confirmation,Please select a service. / Please enter a demo name. / Please choose a complete date.; no confirmation,PASS,screenshots/T02-empty-input.png
+T03,Constraint violation,SERVICE-0001; name 'Demo User'; date 2026-12-25 (yesterday),Error 'The date cannot be in the past.' and no confirmation,The date cannot be in the past.; no confirmation,PASS,screenshots/T03-past-date.png
